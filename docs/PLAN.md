@@ -52,6 +52,14 @@ Status labels:
 4. Turn on Windows dark mode and check that the UI is readable.
 5. Run the published exe on a clean Windows 11 x64 machine that has no .NET installed.
 
+## Microsoft Store MSIX
+
+- Observed: `tools\make-msix.ps1 -Version 1.0.0` produced an unsigned MSIX. The app ran after `Add-AppxPackage -Register` registered its unpacked layout in Developer Mode.
+- Observed: Windows redirected the probe's conventional AppData writes. The file-drop clipboard path did not exist outside the package. With the explicit `LocalCache\PromptPad` root, an unpackaged process read both exported files and verified their bytes.
+- Observed: the packaged app restored a DPAPI-encrypted draft after restart. A second launch brought the first window forward and exited. Ctrl+Alt+P reported a conflict while the standalone EXE was running. `Remove-AppxPackage` removed the test package and its local cache.
+- Measured: 1,715 ms for the first launch after registration and 956 ms for the next process launch, from package activation to the visible editor. One run each on AMD EPYC 7763, Windows 11 Enterprise 26300.10185. The Windows file cache was not cleared.
+- Pending: validate the package in Partner Center with the assigned product identity and test installation from the Store.
+
 ## Review
 
 Three independent reviewers read the code. Two ran on Claude and one on GPT, so the security review spans two model families.

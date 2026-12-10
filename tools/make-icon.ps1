@@ -38,6 +38,11 @@ foreach ($img in $images) { $w.Write($img) }
 $w.Flush()
 [IO.File]::WriteAllBytes("$root\src\PromptPad\PromptPad.ico", $out.ToArray())
 
+$assets = New-Item -ItemType Directory -Path "$root\packaging\Assets" -Force
+[IO.File]::WriteAllBytes("$assets\StoreLogo.png", (Render 50))
+[IO.File]::WriteAllBytes("$assets\Square44x44Logo.png", (Render 44))
+[IO.File]::WriteAllBytes("$assets\Square150x150Logo.png", (Render 150))
+
 if ($PreviewDir) {
 	for ($i = 0; $i -lt $sizes.Count; $i++) { [IO.File]::WriteAllBytes((Join-Path $PreviewDir "icon-$($sizes[$i]).png"), $images[$i]) }
 }

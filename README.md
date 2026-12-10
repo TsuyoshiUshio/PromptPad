@@ -83,13 +83,17 @@ GitHub Copilot アプリなどの Chromium ベースのアプリは、一部の�
 
 - プロンプト、添付、ファイル名は、現在の Windows ユーザーの DPAPI で暗号化して保存されます。
 - コピー時に、クリップボード履歴 (Win+V) とクラウド同期から除外する Windows の形式を付けます。ただし、同じ PC のほかのアプリはクリップボードを読めます。
-- ファイルを貼り付けるには、Windows が実ファイルを必要とします。PromptPad は暗号化しないコピーを `%LOCALAPPDATA%\PromptPad\exports` に書き出します。保持するのは新しい 2 回分までで、それぞれ 30 分後に削除します。PromptPad を閉じるときは、クリップボード上にあるもの以外をすべて削除します。
+- ファイルを貼り付けるには、Windows が実ファイルを必要とします。PromptPad は暗号化しないコピーをデータ フォルダー内の `exports` に書き出します。保持するのは新しい 2 回分までで、それぞれ 30 分後に削除します。PromptPad を閉じるときは、クリップボード上にあるもの以外をすべて削除します。
 - DPAPI は、同じ Windows ユーザーで動くマルウェアからは保護しません。
 - 削除したファイルの完全消去は行いません。
 
 脅威モデルの詳細は [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) にあります。
 
 ## すべてのデータの削除
+
+Store 版は **設定** > **アプリ** > **インストールされているアプリ** でアンインストールします。Windows は `%LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\PromptPad` のデータも削除します。単体 EXE 版とはデータを共有しません。
+
+単体 EXE 版のデータは次の手順で削除します。
 
 1. PromptPad を閉じます。
 2. 次のフォルダーを削除します。
@@ -132,11 +136,25 @@ dotnet publish src/PromptPad -c Release -r win-x64 -p:PublishSingleFile=true -o 
 
 `publish\PromptPad.exe` がリリース成果物です。
 
-ロゴは [src/PromptPad/Logo.xaml](src/PromptPad/Logo.xaml) に 1 か所だけ定義しています。ロゴを変えたら、次のコマンドで `PromptPad.ico` を作り直します。バナー ([docs/banner.svg](docs/banner.svg)) は手で合わせます。
+ロゴは [src/PromptPad/Logo.xaml](src/PromptPad/Logo.xaml) に定義しています。ロゴを変えたら、次のコマンドで `PromptPad.ico` と `packaging\Assets` の PNG を作り直します。バナー ([docs/banner.svg](docs/banner.svg)) は手で合わせます。
 
 ```powershell
 pwsh -STA -File tools\make-icon.ps1
 ```
+
+### Microsoft Store 向け MSIX
+
+1. Windows SDK をインストールします。
+2. Partner Center の **製品 ID (Product identity)** を開きます。[`packaging\AppxManifest.xml`](packaging/AppxManifest.xml) の開発用の値 `Name`、`Publisher`、`PublisherDisplayName` を、表示された値に置き換えます。
+3. 上の `dotnet publish` を実行し、MSIX を作成します。パッケージのバージョンは `1.0.0.0` になります。
+
+	```powershell
+	pwsh -File tools\make-msix.ps1 -Version 1.0.0
+	```
+
+4. `artifacts\PromptPad-1.0.0-x64.msix` を Partner Center の提出画面にアップロードします。署名は Microsoft Store が行います。
+
+タグのビルドでは、署名していない MSIX を GitHub Actions の `PromptPad-MSIX` 成果物に保存します。GitHub Releases には従来どおり EXE とチェックサムを公開します。Store 版は Microsoft Store が更新します。PromptPad 自体に更新機能はありません。
 
 ## リリース
 

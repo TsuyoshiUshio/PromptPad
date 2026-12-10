@@ -11,7 +11,8 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        _instance = SingleInstance.TryAcquire(() => Dispatcher.BeginInvoke(() => (MainWindow as MainWindow)?.BringToFront()), out var otherSession);
+        _instance = SingleInstance.TryAcquire(() => Dispatcher.BeginInvoke(() => (MainWindow as MainWindow)?.BringToFront()),
+            out var otherSession, PackageIdentity.FamilyName ?? "PromptPad");
         if (_instance is null)
         {
             if (otherSession) MessageBox.Show(Loc.Get("ErrOtherSession"), "PromptPad", MessageBoxButton.OK, MessageBoxImage.Information);

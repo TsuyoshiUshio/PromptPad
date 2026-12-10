@@ -16,8 +16,16 @@ public sealed class AppStore
     string DraftPath => Path.Combine(Root, "draft.dat");
     string HistoryPath => Path.Combine(Root, "history.dat");
 
-    public static string DefaultRoot =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PromptPad");
+    public static string DefaultRoot
+    {
+        get
+        {
+            var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            return PackageIdentity.FamilyName is { } family
+                ? Path.Combine(local, "Packages", family, "LocalCache", "PromptPad")
+                : Path.Combine(local, "PromptPad");
+        }
+    }
 
     public AppStore(string root)
     {

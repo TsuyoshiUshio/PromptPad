@@ -70,13 +70,17 @@ Each copied prompt and each prompt you clear with **New** goes to history. Searc
 
 - Prompts, attachments, and filenames are stored encrypted with DPAPI for the current Windows user.
 - Copy adds the Windows formats that keep the content out of clipboard history (Win+V) and cloud clipboard sync. Other apps on your computer can still read the clipboard.
-- To paste files, Windows needs real files. PromptPad writes plain copies to `%LOCALAPPDATA%\PromptPad\exports`. It keeps at most the two newest exports and deletes each one after 30 minutes. When you close PromptPad, it deletes every export except the one on the clipboard.
+- To paste files, Windows needs real files. PromptPad writes unencrypted copies to `exports` in its data folder. It keeps at most the two newest exports and deletes each one after 30 minutes. When you close PromptPad, it deletes every export except the one on the clipboard.
 - DPAPI does not protect against malware that runs as your Windows user.
 - Deleted files are not securely wiped.
 
 The full threat model is in [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
 
 ## Remove all data
+
+For a Store install, uninstall PromptPad under **Settings** > **Apps** > **Installed apps**. Windows also removes its data in `%LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\PromptPad`. The Store version does not share data with the standalone EXE.
+
+To remove the standalone EXE and its data:
 
 1. Close PromptPad.
 2. Delete these folders:
@@ -119,11 +123,25 @@ dotnet publish src/PromptPad -c Release -r win-x64 -p:PublishSingleFile=true -o 
 
 `publish\PromptPad.exe` is the release artifact.
 
-The logo is defined once, in [src/PromptPad/Logo.xaml](src/PromptPad/Logo.xaml). After you change the logo, run this command to rebuild `PromptPad.ico`. Update [docs/banner.svg](docs/banner.svg) by hand.
+The logo is defined in [src/PromptPad/Logo.xaml](src/PromptPad/Logo.xaml). After you change it, run this command to rebuild `PromptPad.ico` and the PNGs in `packaging\Assets`. Update [docs/banner.svg](docs/banner.svg) by hand.
 
 ```powershell
 pwsh -STA -File tools\make-icon.ps1
 ```
+
+### Build an MSIX for the Microsoft Store
+
+1. Install the Windows SDK.
+2. Open **Product identity** in Partner Center. Replace the development values for `Name`, `Publisher`, and `PublisherDisplayName` in [`packaging\AppxManifest.xml`](packaging/AppxManifest.xml) with the values shown there.
+3. Run `dotnet publish` as shown above, then build the MSIX. The package version is `1.0.0.0`.
+
+	```powershell
+	pwsh -File tools\make-msix.ps1 -Version 1.0.0
+	```
+
+4. Upload `artifacts\PromptPad-1.0.0-x64.msix` to your Partner Center submission. The Microsoft Store signs it.
+
+Tag builds upload the unsigned MSIX to GitHub Actions as the `PromptPad-MSIX` artifact. GitHub Releases still publishes the EXE and its checksum. The Microsoft Store updates Store installs. PromptPad has no updater.
 
 ## Release
 

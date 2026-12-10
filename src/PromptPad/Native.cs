@@ -1,8 +1,33 @@
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using System.Text;
 using System.Windows.Input;
 
 namespace PromptPad;
+
+internal static class PackageIdentity
+{
+    const int NoPackage = 15700;
+    const int FamilyNameCapacity = 65;
+
+    public static string? FamilyName { get; } = ReadFamilyName();
+
+    [DllImport("kernel32.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    static extern int GetCurrentPackageFamilyName(ref uint length, StringBuilder name);
+
+    static string? ReadFamilyName()
+    {
+        uint length = FamilyNameCapacity;
+        var name = new StringBuilder(FamilyNameCapacity);
+        return GetCurrentPackageFamilyName(ref length, name) switch
+        {
+            0 => name.ToString(),
+            NoPackage => null,
+            var error => throw new Win32Exception(error)
+        };
+    }
+}
 
 /// <summary>RegisterHotKey-based global shortcut (no keyboard hook). Delivers WM_HOTKEY to the owning window.</summary>
 public static class NativeHotkey
@@ -31,7 +56,7 @@ public static class NativeHotkey
 }
 
 /// <summary>
-/// One instance per user across all sessions, because every session shares one store.
+/// One instance per user and store across all sessions.
 /// A second launch in the same session signals the first to come forward, then exits.
 /// </summary>
 public sealed class SingleInstance : IDisposable

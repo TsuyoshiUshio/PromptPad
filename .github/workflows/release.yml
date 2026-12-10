@@ -48,3 +48,13 @@ jobs:
           gh release create $env:TAG publish/PromptPad.exe publish/PromptPad.exe.sha256 `
             --repo $env:REPO --title "PromptPad $env:TAG" `
             --notes 'Self-contained win-x64 executable. Unsigned: verify the SHA-256 checksum before running.'
+      - name: Build Store MSIX
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: ./tools/make-msix.ps1 -Version $env:TAG.TrimStart('v')
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: PromptPad-MSIX
+          path: artifacts/PromptPad-*-x64.msix
+          if-no-files-found: error

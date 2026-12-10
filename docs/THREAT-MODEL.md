@@ -10,7 +10,7 @@ PromptPad is a single-user Windows desktop editor. It has no network code, no se
 
 ## Where data lives
 
-All data is stored under `%LOCALAPPDATA%\PromptPad\`.
+The standalone EXE stores data in `%LOCALAPPDATA%\PromptPad`. The Store version uses `%LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\PromptPad`. Writing directly to `LocalCache` gives the file-drop clipboard format and drag-out a real path that unpackaged apps can read. The two versions do not share data.
 
 | Path | Content | Protection |
 |---|---|---|
@@ -35,7 +35,7 @@ The .NET single-file host also extracts five native WPF DLLs to `%TEMP%\.net\Pro
 | Exported filenames | `..\`, device names, control characters | `SafeName` keeps only the last path segment, replaces invalid characters, prefixes reserved device names, caps the length, and makes collisions unique. | `SafeName_*`, `Exports_use_safe_unique_names_*` |
 | Clipboard out | Clipboard history, cloud clipboard, clipboard monitors | Every copy made by the app, including editor Ctrl+C and Ctrl+X, adds `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory` = 0, and `CanUploadToCloudClipboard` = 0. | `*_round_trip_through_the_clipboard_with_privacy_formats` |
 | Clipboard in | Silent capture | The app reads the clipboard only for a paste the user invoked. It never polls or listens. | Code review |
-| Other processes | Activation spoofing, two sessions sharing one store | The single-instance mutex is `Global\` plus the user SID, so one Windows user runs one instance across all sessions. A second session is told PromptPad already runs elsewhere. The activation event is `Local\` plus the user SID. The only thing it can do is bring the window forward. | `Second_instance_is_refused_*` |
+| Other processes | Activation spoofing, two sessions sharing one store | The `Global\` mutex includes the user SID and uses the package family name for Store installs. This keeps one instance per user and store across sessions. The `Local\` event uses the same identity and can only bring the window forward. | `Second_instance_is_refused_*` |
 | Data loss | Clearing the editor before the archive is saved, deleting blobs after a corrupt load | New and Restore save history before they replace the draft, and abort with a message if that save fails. After a corrupt draft or history load, blob cleanup is disabled for the session. A store that cannot be read at startup stops the app instead of overwriting it. | `Blob_collection_can_be_disabled_after_a_corrupt_load` |
 | Storage quota | Temporary exports pushing history out | Exports do not count toward history eviction. | `Temporary_exports_never_evict_history` |
 | Network | Exfiltration | The code has no network calls, telemetry, or update checks. | Code review |
