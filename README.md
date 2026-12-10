@@ -87,7 +87,7 @@ GitHub Copilot アプリなどの Chromium ベースのアプリは、一部の�
 - DPAPI は、同じ Windows ユーザーで動くマルウェアからは保護しません。
 - 削除したファイルの完全消去は行いません。
 
-脅威モデルの詳細は [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) にあります。
+[プライバシーポリシー](PRIVACY.md#日本語)に、データの取り扱いと削除方法を記載しています。脅威モデルの詳細は [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) にあります。
 
 ## すべてのデータの削除
 
