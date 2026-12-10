@@ -1,0 +1,144 @@
+<p align="center"><img src="docs/banner.svg" alt="PromptPad" width="100%"></p>
+
+<p align="center"><b>Windows 11 (x64) only</b> · <a href="README.md">日本語</a></p>
+
+PromptPad is a small Windows editor for writing prompts before you paste them into a coding agent such as GitHub Copilot, Claude Code, or Codex.
+
+In many coding agents, the Enter key that confirms a Japanese IME conversion also sends the prompt. PromptPad never sends anything. You write the prompt, attach screenshots or files, press **Copy**, and paste into the agent yourself.
+
+- Plain-text editor with full IME support. Enter always inserts a new line.
+- Attachments from paste, drag and drop, or a file picker.
+- The draft is saved automatically and encrypted with Windows DPAPI.
+- Recent prompts are kept for 30 days and are searchable.
+- English and Japanese UI.
+- No network access, no telemetry, and no installer.
+
+## Install
+
+1. Download `PromptPad.exe` and `PromptPad.exe.sha256` from the [latest release](https://github.com/TsuyoshiUshio/PromptPad/releases/latest).
+2. Check that the hash matches:
+
+	```powershell
+	(Get-FileHash .\PromptPad.exe -Algorithm SHA256).Hash
+	Get-Content .\PromptPad.exe.sha256
+	```
+
+3. Run `PromptPad.exe`. It needs no .NET runtime and no administrator rights.
+
+The executable is not code-signed yet, so Windows SmartScreen may show a warning. Verify the hash before you run the file. Keep SmartScreen and your antivirus on.
+
+## Use
+
+Press `Ctrl+Alt+P` from any app to open PromptPad. You can change the shortcut in **Settings**.
+
+| Key | Action |
+|---|---|
+| `Enter` | New line. It never copies or sends. |
+| `Ctrl+Shift+C` | Copy the prompt and attachments |
+| `Ctrl+V` | Paste text, a screenshot, or files |
+| `Ctrl+O` | Attach files |
+| `Ctrl+N` | New prompt. The current prompt goes to history. |
+| `Ctrl+H` | Show or hide history |
+| `Ctrl+Click` | Open an `http` or `https` URL in the text in your default browser |
+| `Esc` | Close history |
+
+### What Copy puts on the clipboard
+
+Chromium-based apps, such as the GitHub Copilot app, accept only some clipboard combinations. The tests are in [docs/SPIKE.md](docs/SPIKE.md).
+
+| Prompt content | One paste gives you |
+|---|---|
+| Text only | The text |
+| Text and one image | The text and the image |
+| Images only, or files only | All attachments |
+| Text and several attachments, or text and any file | The text. Then press **Copy attachments** and paste a second time. |
+
+Copy never clears the editor. Use **New** when you are done.
+
+### History
+
+Each copied prompt and each prompt you clear with **New** goes to history. Search matches any part of the text, including Japanese. You can restore, copy, or delete one entry, or clear all entries. If restoring would replace a different draft, PromptPad asks first and saves the current draft to history.
+
+### Settings
+
+- Global shortcut. The default is `Ctrl+Alt+P`. If another app already uses the shortcut, PromptPad shows an error and keeps running.
+- History retention. The default is 30 days.
+- Storage limit. The default is 500 MB. Old history entries are deleted first. The current draft is never deleted.
+- Language. The choices are System default, English, and Japanese. Restart PromptPad to apply the change.
+
+## Security and privacy
+
+- Prompts, attachments, and filenames are stored encrypted with DPAPI for the current Windows user.
+- Copy adds the Windows formats that keep the content out of clipboard history (Win+V) and cloud clipboard sync. Other apps on your computer can still read the clipboard.
+- To paste files, Windows needs real files. PromptPad writes plain copies to `%LOCALAPPDATA%\PromptPad\exports`. It keeps at most the two newest exports and deletes each one after 30 minutes. When you close PromptPad, it deletes every export except the one on the clipboard.
+- DPAPI does not protect against malware that runs as your Windows user.
+- Deleted files are not securely wiped.
+
+The full threat model is in [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
+
+## Remove all data
+
+1. Close PromptPad.
+2. Delete these folders:
+
+	```powershell
+	Remove-Item "$env:LOCALAPPDATA\PromptPad" -Recurse -Force
+	Remove-Item "$env:TEMP\.net\PromptPad" -Recurse -Force
+	```
+
+3. Delete `PromptPad.exe`.
+
+The second folder holds the native WPF DLLs that the single-file executable extracts at startup. It contains no user content.
+
+## Performance
+
+These numbers come from the published single-file executable. The reference machine is an AMD EPYC 7763, 128 GB RAM, running Windows 11 Enterprise build 26300.
+
+| Metric | Target | Measured |
+|---|---|---|
+| Cold start, first run after a build | 1 s | 1.46 s (not met) |
+| Start, file cache warm | 1 s | 667–734 ms over 5 runs |
+| Start, extraction cache deleted | 1 s | 673–779 ms |
+| Activation by global shortcut | 200 ms | 3–19 ms over 8 runs |
+| Second launch hands off and exits | | 379 ms |
+| Idle CPU, minimized, 30 s | about 0 | 0 ms |
+| Idle CPU, focused, 30 s | about 0 | 125 ms (Notepad 0 ms) |
+| Working set | | 118 MB |
+| Executable size | | 148 MB |
+
+Two results miss the target. The first launch is slow because Windows reads the 148 MB file from disk (inferred). Focused idle CPU is likely the text caret blink (inferred).
+
+## Build and test
+
+You need the .NET SDK version in [global.json](global.json) on Windows x64.
+
+```powershell
+dotnet test PromptPad.slnx
+dotnet publish src/PromptPad -c Release -r win-x64 -p:PublishSingleFile=true -o publish
+```
+
+`publish\PromptPad.exe` is the release artifact.
+
+The logo is defined once, in [src/PromptPad/Logo.xaml](src/PromptPad/Logo.xaml). After you change the logo, run this command to rebuild `PromptPad.ico`. Update [docs/banner.svg](docs/banner.svg) by hand.
+
+```powershell
+pwsh -STA -File tools\make-icon.ps1
+```
+
+## Release
+
+Push a tag such as `v1.0.1`. The [release workflow](.github/workflows/release.yml) runs the tests, publishes the executable, writes the SHA-256 file, and creates a GitHub release.
+
+The executable includes the .NET runtime. When Microsoft ships a .NET 10 security patch, update `global.json` to the patched SDK and push a new tag. Dependabot opens a pull request for new SDK versions.
+
+Releases are not signed yet. The workflow has a marked place for a signing step.
+
+## Status
+
+[docs/PLAN.md](docs/PLAN.md) lists each acceptance criterion as verified by tests, observed on a real machine, or pending a manual check. The GitHub Copilot app paste, real IME input, Win+V history, dark mode, and a clean-machine run are still pending.
+
+Design notes are in [docs/FRD.md](docs/FRD.md). The full specification is in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
+
+## License
+
+[MIT](LICENSE)

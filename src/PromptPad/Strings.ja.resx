@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="New" xml:space="preserve"><value>新規</value></data>
+  <data name="NewTip" xml:space="preserve"><value>現在のプロンプトを履歴に保存して新しく書き始めます (Ctrl+N)</value></data>
+  <data name="Attach" xml:space="preserve"><value>添付</value></data>
+  <data name="AttachTip" xml:space="preserve"><value>ファイルを添付します (Ctrl+O)</value></data>
+  <data name="History" xml:space="preserve"><value>履歴</value></data>
+  <data name="HistoryTip" xml:space="preserve"><value>最近のプロンプトを表示します (Ctrl+H)</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="CopyTip" xml:space="preserve"><value>プロンプトをコピーします (Ctrl+Shift+C)。添付が画像 1 枚だけなら同時に貼り付けられます。</value></data>
+  <data name="CopyAttachments" xml:space="preserve"><value>添付をコピー</value></data>
+  <data name="CopyAttachmentsTip" xml:space="preserve"><value>すべての添付をファイルとしてコピーします (2 回目の貼り付け用)</value></data>
+  <data name="Copied" xml:space="preserve"><value>コピーしました</value></data>
+  <data name="CopiedThenAttachments" xml:space="preserve"><value>テキストをコピーしました。貼り付けた後、「添付をコピー」でファイルを渡してください。</value></data>
+  <data name="CopiedAttachments" xml:space="preserve"><value>添付をファイルとしてコピーしました。</value></data>
+  <data name="EditorPlaceholder" xml:space="preserve"><value>プロンプトを入力。スクリーンショットやファイルは貼り付けかドロップで添付できます。</value></data>
+  <data name="EditorLabel" xml:space="preserve"><value>プロンプト</value></data>
+  <data name="AttachmentsLabel" xml:space="preserve"><value>添付ファイル</value></data>
+  <data name="Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="DragHint" xml:space="preserve"><value>ほかのアプリへドラッグして添付できます</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>履歴を検索</value></data>
+  <data name="Restore" xml:space="preserve"><value>復元</value></data>
+  <data name="Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="ClearAll" xml:space="preserve"><value>すべて消去</value></data>
+  <data name="ConfirmClearAll" xml:space="preserve"><value>履歴をすべて削除しますか？この操作は元に戻せません。</value></data>
+  <data name="ConfirmRestore" xml:space="preserve"><value>現在の下書きを履歴に保存して、選択したプロンプトを復元しますか？</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>履歴はまだありません</value></data>
+  <data name="AttachmentCount" xml:space="preserve"><value>添付 {0} 件</value></data>
+  <data name="CharCount" xml:space="preserve"><value>{0} 文字</value></data>
+  <data name="ErrTooManyAttachments" xml:space="preserve"><value>添付できるのは 20 件までです。</value></data>
+  <data name="ErrFileTooLarge" xml:space="preserve"><value>「{0}」は 25 MB を超えています。</value></data>
+  <data name="ErrTotalTooLarge" xml:space="preserve"><value>添付の合計は 100 MB までです。</value></data>
+  <data name="ErrFolder" xml:space="preserve"><value>フォルダーは添付できません: {0}</value></data>
+  <data name="ErrReadFile" xml:space="preserve"><value>「{0}」を読み込めませんでした。</value></data>
+  <data name="ErrImageTooLarge" xml:space="preserve"><value>貼り付けた画像が大きすぎます。</value></data>
+  <data name="ErrSaveFailed" xml:space="preserve"><value>下書きを保存できませんでした。内容はメモリ上に残っているので、PromptPad を閉じないでください。</value></data>
+  <data name="ErrOpenLink" xml:space="preserve"><value>リンクをブラウザーで開けませんでした。</value></data>
+  <data name="ErrClipboardBusy" xml:space="preserve"><value>クリップボードがほかのアプリで使用中です。もう一度お試しください。</value></data>
+  <data name="ErrCorrupted" xml:space="preserve"><value>保存データを読み込めなかったため退避しました: {0}</value></data>
+  <data name="ErrAttachmentMissing" xml:space="preserve"><value>一部の添付を復元できませんでした。</value></data>
+  <data name="ErrHotkey" xml:space="preserve"><value>ショートカット {0} はほかのアプリで使用中です。設定で別のキーを選んでください。</value></data>
+  <data name="WarnQuota" xml:space="preserve"><value>保存容量の上限に達しました。添付を減らすか、設定で上限を引き上げてください。</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingHotkey" xml:space="preserve"><value>グローバル ショートカット</value></data>
+  <data name="SettingHotkeyHint" xml:space="preserve"><value>クリックしてからキーの組み合わせを押してください</value></data>
+  <data name="SettingRetention" xml:space="preserve"><value>履歴の保存期間 (日)</value></data>
+  <data name="SettingStorage" xml:space="preserve"><value>保存容量の上限 (MB)</value></data>
+  <data name="SettingLanguage" xml:space="preserve"><value>表示言語</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>システムの既定</value></data>
+  <data name="LanguageRestart" xml:space="preserve"><value>表示言語の変更は PromptPad の再起動後に反映されます。</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="AllFiles" xml:space="preserve"><value>すべてのファイル</value></data>
+  <data name="Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="ErrOtherSession" xml:space="preserve"><value>このアカウントの別の Windows セッションで PromptPad が既に実行されています。</value></data>
+  <data name="ErrRemoteFile" xml:space="preserve"><value>"{0}" はネットワーク上にあります。先にこの PC にコピーしてください。</value></data>
+</root>

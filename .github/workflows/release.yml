@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Validate tag
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'Tag must look like v1.2.3' }
+      - run: dotnet test PromptPad.slnx -c Release
+      - name: Publish
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          dotnet publish src/PromptPad -c Release -r win-x64 -p:PublishSingleFile=true -p:Version=$version -o publish
+      # Code signing goes here once a trusted certificate is available (see README "Signing").
+      - name: Checksums
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash publish/PromptPad.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  PromptPad.exe" | Set-Content -NoNewline publish/PromptPad.exe.sha256
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release create $env:TAG publish/PromptPad.exe publish/PromptPad.exe.sha256 `
+            --repo $env:REPO --title "PromptPad $env:TAG" `
+            --notes 'Self-contained win-x64 executable. Unsigned: verify the SHA-256 checksum before running.'

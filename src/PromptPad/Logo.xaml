@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="Logo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M0,0 H256 V256 H0 Z" Brush="Transparent" />
+                <GeometryDrawing Geometry="M68,12 H176 L244,80 V188 A56,56 0 0 1 188,244 H68 A56,56 0 0 1 12,188 V68 A56,56 0 0 1 68,12 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#8B5CF6" Offset="0" />
+                            <GradientStop Color="#6366F1" Offset="0.5" />
+                            <GradientStop Color="#06B6D4" Offset="1" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M68,12 H176 L244,80 V188 A56,56 0 0 1 188,244 H68 A56,56 0 0 1 12,188 V68 A56,56 0 0 1 68,12 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#33FFFFFF" Offset="0" />
+                            <GradientStop Color="#00FFFFFF" Offset="0.5" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M176,12 V60 A20,20 0 0 0 196,80 H244 Z" Brush="#B3FFFFFF" />
+                <GeometryDrawing Geometry="M68,92 L116,136 L68,180">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="White" Thickness="24" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M136,180 L180,180">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#CCFFFFFF" Thickness="24" StartLineCap="Round" EndLineCap="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>
