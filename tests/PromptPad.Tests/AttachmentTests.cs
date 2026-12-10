@@ -105,6 +105,7 @@ public class AttachmentTests
         var exports = new TempExports(dir.Path);
         var first = exports.Export([("1.txt", [1])])[0];
         var second = exports.Export([("2.txt", [2])])[0];
+        Directory.SetCreationTimeUtc(Path.GetDirectoryName(first)!, DateTime.UtcNow.AddMinutes(1));
         var third = exports.Export([("3.txt", [3])])[0];
 
         Assert.False(File.Exists(first));

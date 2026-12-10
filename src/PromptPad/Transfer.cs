@@ -60,20 +60,26 @@ public static class Transfer
 
 /// <summary>
 /// Plaintext copies of attachments for file-based clipboard and drag-and-drop transfers.
-/// Each export lives in exports/{guid}/. A new export deletes all but the newest earlier one,
+/// Each export lives in exports/{guid}/. A new export deletes every earlier one except the previous export,
 /// and exports are swept after <see cref="MaxAge"/> and on exit unless the clipboard still holds them.
 /// </summary>
 public sealed class TempExports(string root)
 {
     public static readonly TimeSpan MaxAge = TimeSpan.FromMinutes(30);
 
+    string? _previous;
+
     public IReadOnlyList<string> Export(IEnumerable<(string Name, byte[] Bytes)> files)
     {
         Sweep(MaxAge);
         if (Directory.Exists(root))
-            foreach (var old in Directory.EnumerateDirectories(root).OrderByDescending(Directory.GetCreationTimeUtc).Skip(1))
+        {
+            var dirs = Directory.EnumerateDirectories(root).Select(Path.GetFullPath).ToList();
+            _previous ??= dirs.OrderByDescending(Directory.GetCreationTimeUtc).FirstOrDefault();
+            foreach (var old in dirs.Where(d => !string.Equals(d, _previous, StringComparison.OrdinalIgnoreCase)))
                 TryDeleteDir(old);
-        var dir = Path.Combine(root, Guid.NewGuid().ToString("N"));
+        }
+        var dir = Path.GetFullPath(Path.Combine(root, Guid.NewGuid().ToString("N")));
         Directory.CreateDirectory(dir);
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var paths = new List<string>();
@@ -93,6 +99,7 @@ public sealed class TempExports(string root)
             TryDeleteDir(dir);
             throw;
         }
+        _previous = dir;
         return paths;
     }
 
