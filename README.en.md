@@ -74,7 +74,7 @@ Each copied prompt and each prompt you clear with **New** goes to history. Searc
 - DPAPI does not protect against malware that runs as your Windows user.
 - Deleted files are not securely wiped.
 
-The full threat model is in [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
+The [privacy policy](PRIVACY.md#english) explains how PromptPad handles data and how to delete it. The full threat model is in [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
 
 ## Remove all data
 
