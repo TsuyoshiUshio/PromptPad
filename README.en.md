@@ -11,9 +11,17 @@ In many coding agents, the Enter key that confirms a Japanese IME conversion als
 - The draft is saved automatically and encrypted with Windows DPAPI.
 - Recent prompts are kept for 30 days and are searchable.
 - English and Japanese UI.
-- No network access, no telemetry, and no installer.
+- No network access or telemetry.
 
 ## Install
+
+### Microsoft Store (recommended)
+
+[Install PromptPad from the Microsoft Store](https://apps.microsoft.com/detail/9P44V0BJPDGD). The Store signs the package and delivers updates.
+
+### Standalone EXE from GitHub Releases
+
+If you can't use the Microsoft Store, use the standalone EXE.
 
 1. Download `PromptPad.exe` and `PromptPad.exe.sha256` from the [latest release](https://github.com/TsuyoshiUshio/PromptPad/releases/latest).
 2. Check that the hash matches:
@@ -25,7 +33,7 @@ In many coding agents, the Enter key that confirms a Japanese IME conversion als
 
 3. Run `PromptPad.exe`. It needs no .NET runtime and no administrator rights.
 
-The executable is not code-signed yet, so Windows SmartScreen may show a warning. Verify the hash before you run the file. Keep SmartScreen and your antivirus on.
+The standalone EXE is not code-signed, so Windows SmartScreen may show a warning. Keep SmartScreen and your antivirus on.
 
 ## Use
 
@@ -149,7 +157,7 @@ Push a tag such as `v1.0.1`. The [release workflow](.github/workflows/release.ym
 
 The executable includes the .NET runtime. When Microsoft ships a .NET 10 security patch, update `global.json` to the patched SDK and push a new tag. Dependabot opens a pull request for new SDK versions.
 
-Releases are not signed yet. The workflow has a marked place for a signing step.
+The standalone EXE on GitHub Releases is not code-signed yet. The workflow has a marked place for a signing step.
 
 ## Status
 

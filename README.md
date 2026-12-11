@@ -24,9 +24,17 @@ PromptPad は、その「メモ帳で下書き」をそのまま置き換える�
 - 下書きは自動保存され、Windows DPAPI で暗号化されます。
 - 最近のプロンプトを 30 日間保持し、検索できます。
 - 日本語と英語の UI。
-- ネットワーク通信、テレメトリ、インストーラーはありません。
+- ネットワーク通信やテレメトリはありません。
 
 ## インストール
+
+### Microsoft Store（推奨）
+
+[Microsoft Store から PromptPad をインストール](https://apps.microsoft.com/detail/9P44V0BJPDGD)できます。Store 版のパッケージは Microsoft Store が署名し、更新もストア経由で配信されます。
+
+### GitHub Releases の単体 EXE
+
+Microsoft Store を使えない場合は、単体 EXE を利用できます。
 
 1. [最新リリース](https://github.com/TsuyoshiUshio/PromptPad/releases/latest) から `PromptPad.exe` と `PromptPad.exe.sha256` をダウンロードします。
 2. ハッシュが一致することを確認します。
@@ -38,7 +46,7 @@ PromptPad は、その「メモ帳で下書き」をそのまま置き換える�
 
 3. `PromptPad.exe` を実行します。.NET ランタイムも管理者権限も不要です。
 
-実行ファイルにはまだコード署名がないため、Windows SmartScreen が警告を表示する場合があります。実行前にハッシュを確認してください。SmartScreen やウイルス対策は有効のままにしてください。
+単体 EXE にはコード署名がないため、Windows SmartScreen が警告を表示する場合があります。SmartScreen やウイルス対策は有効のままにしてください。
 
 ## 使い方
 
@@ -162,7 +170,7 @@ pwsh -STA -File tools\make-icon.ps1
 
 実行ファイルには .NET ランタイムが含まれています。.NET 10 のセキュリティ修正が出たら、`global.json` を修正済みの SDK に更新し、新しいタグをプッシュします。新しい SDK については Dependabot がプル リクエストを作成します。
 
-リリースにはまだ署名がありません。ワークフローに署名ステップを入れる場所を用意してあります。
+GitHub Releases の単体 EXE にはまだコード署名がありません。ワークフローに署名ステップを入れる場所を用意してあります。
 
 ## 状態
 
